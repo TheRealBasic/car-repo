@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-5">Rust & Structural Assessment</h2>
+<form method="post" class="glass rounded-2xl p-6 grid md:grid-cols-2 gap-4">
+  <select name="vehicle_id" class="field">{% for v in vehicles %}<option value="{{v.id}}">{{v.internal_id}} · {{v.make}} {{v.model}}</option>{% endfor %}</select>
+  <label>Rust severity <input type="range" min="1" max="10" name="rust_severity" class="w-full"/></label>
+  <label>Chassis integrity <input type="range" min="1" max="10" name="chassis_integrity" class="w-full"/></label>
+  <textarea name="notes" class="field md:col-span-2" placeholder="Structural warnings / welding needs"></textarea>
+  <button class="btn-primary">Update rust profile</button>
+</form>
+{% endblock %}

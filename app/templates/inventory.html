@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex items-end justify-between mb-4">
+  <h2 class="text-3xl font-bold">Inventory Explorer</h2>
+  <div class="flex gap-2">
+    <input id="search" placeholder="Search make/model/plate" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2"/>
+    <select id="bestUse" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2"><option value="">All uses</option><option>restore</option><option>recommission</option><option>donor</option><option>hold</option></select>
+  </div>
+</div>
+<div id="inventoryGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+<script src="/static/js/inventory.js"></script>
+{% endblock %}

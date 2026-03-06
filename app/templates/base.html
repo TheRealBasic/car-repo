@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }} · Assar Yard Command</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="h-full bg-slate-950 text-slate-100">
+  <div class="min-h-full flex">
+    <aside class="w-72 p-5 border-r border-slate-800/90 backdrop-blur-xl sticky top-0 h-screen nav-gradient">
+      <h1 class="text-xl font-semibold tracking-wide mb-6">Assar Yard Command</h1>
+      <nav class="space-y-2 text-sm">
+        {% for name,href in [("Dashboard","/"),("Inventory","/inventory"),("Inspection","/inspection"),("Rust","/rust"),("Roadworthiness","/roadworthiness"),("Decision Engine","/decision"),("Analytics","/analytics"),("Reports","/reports"),("Settings","/settings")] %}
+          <a href="{{ href }}" class="block px-3 py-2 rounded-xl hover:bg-slate-800/80 transition">{{ name }}</a>
+        {% endfor %}
+      </nav>
+    </aside>
+    <main class="flex-1 p-8 overflow-y-auto">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

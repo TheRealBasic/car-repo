@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-panel p-8 rounded-3xl mb-8">
+  <h2 class="text-4xl font-bold">Vehicle Yard Command Center</h2>
+  <p class="text-slate-300 mt-2">Inspect, classify, protect, and prioritise Assar's full storage ecosystem.</p>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+  {% for label,val in [("Total Vehicles",data.total),("Worth Saving",data.worth_saving),("Roadworthy Candidates",data.roadworthy),("Donor Candidates",data.donor),("Beyond Feasible Repair",data.beyond),("Average Condition",data.avg_condition),("Average Rust",data.avg_rust)] %}
+  <article class="glass card-animate p-4 rounded-2xl">
+    <div class="text-slate-400 text-xs uppercase">{{ label }}</div>
+    <div class="text-3xl font-semibold mt-2">{{ val }}</div>
+  </article>
+  {% endfor %}
+</section>
+<section class="grid xl:grid-cols-2 gap-5">
+  <div class="glass p-5 rounded-2xl">
+    <h3 class="font-semibold mb-4">Top Restoration Candidates</h3>
+    {% for v in data.top_restore %}
+      <a class="block p-3 rounded-xl hover:bg-slate-800/60" href="/vehicles/{{ v.id }}">{{ v.internal_id }} · {{ v.make }} {{ v.model }} <span class="text-cyan-300 float-right">{{ v.restoration_priority_score }}</span></a>
+    {% endfor %}
+  </div>
+  <div class="glass p-5 rounded-2xl">
+    <h3 class="font-semibold mb-4">Most At Risk Outdoors</h3>
+    {% for v in data.urgent_list %}
+      <a class="block p-3 rounded-xl hover:bg-slate-800/60" href="/vehicles/{{ v.id }}">{{ v.internal_id }} · {{ v.make }} {{ v.model }} <span class="text-rose-300 float-right">risk {{ v.weather_risk }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

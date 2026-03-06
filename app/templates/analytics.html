@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-5">Analytics & Trends</h2>
+<div class="grid xl:grid-cols-2 gap-4">
+  <div class="glass rounded-2xl p-4"><canvas id="makeChart" height="120"></canvas></div>
+  <div class="glass rounded-2xl p-4"><canvas id="summaryChart" height="120"></canvas></div>
+</div>
+<div id="activity" class="glass rounded-2xl p-4 mt-4"></div>
+<script src="/static/js/analytics.js"></script>
+{% endblock %}

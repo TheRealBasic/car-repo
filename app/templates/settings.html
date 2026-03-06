@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-5">Settings, Backup & Admin</h2>
+<div class="grid xl:grid-cols-2 gap-4">
+  <form method="post" action="/settings/backup" class="glass rounded-2xl p-5"><button class="btn-primary">Create Database Backup</button></form>
+  <form method="post" action="/settings/restore" class="glass rounded-2xl p-5 space-y-3">
+    <select name="filename" class="field">{% for b in backups %}<option value="{{b.filename}}">{{b.filename}}</option>{% endfor %}</select>
+    <button class="btn-primary">Restore Selected Backup</button>
+  </form>
+</div>
+{% endblock %}

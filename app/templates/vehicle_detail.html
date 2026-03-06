@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-panel p-8 rounded-3xl mb-6">
+  <h2 class="text-4xl font-bold">{{ vehicle.make }} {{ vehicle.model }}</h2>
+  <p class="text-slate-300">{{ vehicle.internal_id }} · {{ vehicle.year }} · {{ vehicle.yard_zone }} / {{ vehicle.specific_location }}</p>
+  <p class="mt-4 text-cyan-300">Recommendation: {{ decision.recommendation }} — {{ decision.reasoning }}</p>
+</section>
+<section class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+  {% for label,val in [("Saveability",decision.saveability_score),("Road Potential",decision.roadworthy_potential),("Donor Value",decision.donor_value_score),("Priority",decision.restoration_priority_score)] %}
+    <div class="glass p-4 rounded-2xl"><div class="text-xs uppercase text-slate-400">{{ label }}</div><div class="text-3xl font-semibold">{{ val }}</div></div>
+  {% endfor %}
+</section>
+<section class="grid xl:grid-cols-2 gap-5 mt-6">
+  <div class="glass p-5 rounded-2xl">
+    <h3 class="font-semibold mb-3">Condition Snapshot</h3>
+    {% for key,val in condition.items() if key in ['body','rust_severity','chassis_integrity','engine','transmission','brakes','electrical','parts_completeness'] %}
+      <div class="flex justify-between py-1 border-b border-slate-800"><span class="capitalize">{{ key.replace('_',' ') }}</span><span>{{ val }}/10</span></div>
+    {% endfor %}
+  </div>
+  <div class="glass p-5 rounded-2xl">
+    <h3 class="font-semibold mb-3">Notes & Warnings</h3>
+    <p class="text-slate-300">{{ vehicle.notes }}</p>
+    <p class="text-rose-300 mt-4">{{ vehicle.warnings or 'No active warnings' }}</p>
+  </div>
+</section>
+{% endblock %}
