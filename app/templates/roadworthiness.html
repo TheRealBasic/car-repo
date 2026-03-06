@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-5">Roadworthiness & Recommissioning</h2>
+<form method="post" class="glass rounded-2xl p-6 grid md:grid-cols-3 gap-4">
+  <select name="vehicle_id" class="field md:col-span-3">{% for v in vehicles %}<option value="{{v.id}}">{{v.internal_id}} · {{v.make}} {{v.model}}</option>{% endfor %}</select>
+  {% for f,l in [('starts','Starts'),('runs','Runs'),('drives','Drives'),('brakes_work','Brakes work'),('lights_work','Lights work'),('safe_to_move','Safe to move/load')] %}
+  <label class="field flex justify-between items-center">{{ l }} <input type="checkbox" name="{{f}}" value="1"/></label>
+  {% endfor %}
+  <button class="btn-primary md:col-span-3">Save road assessment</button>
+</form>
+{% endblock %}

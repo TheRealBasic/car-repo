@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-5">Guided Inspection Tool</h2>
+<form method="post" class="glass rounded-2xl p-6 grid md:grid-cols-2 gap-4">
+  <select name="vehicle_id" class="field">{% for v in vehicles %}<option value="{{v.id}}">{{v.internal_id}} · {{v.make}} {{v.model}}</option>{% endfor %}</select>
+  <input name="inspector" placeholder="Inspector name" class="field" required/>
+  <textarea name="summary" placeholder="Summary" class="field md:col-span-2"></textarea>
+  <textarea name="fault_log" placeholder="Fault log" class="field md:col-span-2"></textarea>
+  <textarea name="rust_checklist" placeholder="Rust checklist notes" class="field md:col-span-2"></textarea>
+  <button class="btn-primary">Save inspection</button>
+</form>
+{% endblock %}
